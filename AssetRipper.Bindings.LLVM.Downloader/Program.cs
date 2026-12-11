@@ -1,11 +1,11 @@
 ﻿using SharpCompress.Common;
+using SharpCompress.Common.Options;
 using SharpCompress.Readers;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
-using System.Threading;
 using System.Threading.Tasks;
 
 namespace AssetRipper.Bindings.LLVM.Downloader;
@@ -157,7 +157,7 @@ internal static class Program
 
 	private static IReader OpenReader(string path, Target target)
 	{
-		IReader reader = ReaderFactory.Open(path);
+		IReader reader = ReaderFactory.OpenReader(path);
 		if (target is Target.WindowsX64 or Target.WindowsArm64)
 		{
 			return new LlvmReader(reader, "clang+llvm-");
@@ -217,11 +217,13 @@ internal static class Program
 		long IEntry.Size => Original.Size;
 
 		int? IEntry.Attrib => Original.Attrib;
+
+		IReaderOptions IEntry.Options => Original.Options;
 	}
 
 	private sealed class LlvmReader(IReader Original, string Prefix) : IReader
 	{
-		ArchiveType IReader.ArchiveType => Original.ArchiveType;
+		ArchiveType IReader.Type => Original.Type;
 
 		IEntry IReader.Entry => new LlvmEntry(Original.Entry, Prefix);
 		bool IReader.Cancelled => Original.Cancelled;
@@ -241,29 +243,14 @@ internal static class Program
 			return Original.MoveToNextEntry();
 		}
 
-		Task<bool> IReader.MoveToNextEntryAsync(CancellationToken cancellationToken)
-		{
-			return Original.MoveToNextEntryAsync(cancellationToken);
-		}
-
 		EntryStream IReader.OpenEntryStream()
 		{
 			return Original.OpenEntryStream();
 		}
 
-		Task<EntryStream> IReader.OpenEntryStreamAsync(CancellationToken cancellationToken)
-		{
-			return Original.OpenEntryStreamAsync(cancellationToken);
-		}
-
 		void IReader.WriteEntryTo(Stream writableStream)
 		{
 			Original.WriteEntryTo(writableStream);
-		}
-
-		Task IReader.WriteEntryToAsync(Stream writableStream, CancellationToken cancellationToken)
-		{
-			return Original.WriteEntryToAsync(writableStream, cancellationToken);
 		}
 	}
 }

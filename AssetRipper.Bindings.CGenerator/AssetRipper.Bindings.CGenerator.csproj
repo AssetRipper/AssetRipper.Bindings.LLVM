@@ -7,7 +7,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="ClangSharp.Interop" Version="21.1.8.2" />
+		<PackageReference Include="ClangSharp.Interop" Version="23.1.5" />
 	</ItemGroup>
 
 </Project>
