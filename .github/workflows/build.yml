@@ -129,31 +129,31 @@ jobs:
         run: dotnet restore
 
       - name: Download Native Artifacts (linux-x64)
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: libLLVM_linux-x64
           path: ./Packages/AssetRipper.Bindings.LLVM.Linux.X64
 
       - name: Download Native Artifacts (linux-arm64)
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: libLLVM_linux-arm64
           path: ./Packages/AssetRipper.Bindings.LLVM.Linux.Arm64
 
       - name: Download Native Artifacts (osx-arm64)
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: libLLVM_osx-arm64
           path: ./Packages/AssetRipper.Bindings.LLVM.Mac.Arm64
 
       - name: Download Native Artifacts (win-x64)
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: libLLVM_win-x64
           path: ./Packages/AssetRipper.Bindings.LLVM.Windows.X64
 
       - name: Download Native Artifacts (win-arm64)
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           name: libLLVM_win-arm64
           path: ./Packages/AssetRipper.Bindings.LLVM.Windows.Arm64
