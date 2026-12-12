@@ -50,6 +50,7 @@ llvm-c/ExternC.h
 llvm-c/IRReader.h
 llvm-c/Linker.h
 llvm-c/LLJIT.h
+llvm-c/LLJITUtils.h
 llvm-c/lto.h
 llvm-c/Object.h
 llvm-c/Orc.h

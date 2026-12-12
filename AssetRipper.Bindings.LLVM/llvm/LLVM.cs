@@ -3894,6 +3894,10 @@ public static unsafe partial class LLVM
     [return: NativeTypeName("const char *")]
     public static extern sbyte* OrcLLJITGetDataLayoutStr([NativeTypeName("LLVMOrcLLJITRef")] LLVMOrcOpaqueLLJIT* J);
 
+    [DllImport("libLLVM", CallingConvention = CallingConvention.Cdecl, EntryPoint = "LLVMOrcLLJITEnableDebugSupport", ExactSpelling = true)]
+    [return: NativeTypeName("LLVMErrorRef")]
+    public static extern LLVMOpaqueError* OrcLLJITEnableDebugSupport([NativeTypeName("LLVMOrcLLJITRef")] LLVMOrcOpaqueLLJIT* J);
+
     [DllImport("libLLVM", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     [return: NativeTypeName("const char *")]
     public static extern sbyte* lto_get_version();
