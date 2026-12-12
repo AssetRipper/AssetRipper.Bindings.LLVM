@@ -10,9 +10,15 @@
     <File Path=".editorconfig" />
     <File Path=".gitignore" />
     <File Path="Directory.Build.props" />
+    <File Path="GenerateLLVM-LICENSE.txt" />
+    <File Path="GenerateLLVM.rsp" />
+    <File Path="GenerateLLVMSharp-LICENSE.txt" />
+    <File Path="GenerateLLVMSharp.rsp" />
     <File Path="License.md" />
     <File Path="README.md" />
-    <File Path="ReleaseChangelog.md" />
+  </Folder>
+  <Folder Name="/Solution Items/Workflows/">
+    <File Path=".github/workflows/build.yml" />
   </Folder>
   <Project Path="AssetRipper.Bindings.CGenerator/AssetRipper.Bindings.CGenerator.csproj" />
   <Project Path="AssetRipper.Bindings.LLVM.Downloader/AssetRipper.Bindings.LLVM.Downloader.csproj" />
