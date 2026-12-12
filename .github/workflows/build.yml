@@ -113,6 +113,10 @@ jobs:
 
     needs: build_native
 
+    permissions:
+      contents: write
+      id-token: write
+
     steps:
       - uses: actions/checkout@v6
 
@@ -171,9 +175,16 @@ jobs:
           name: Packages
           path: ./*.nupkg
 
+      - name: NuGet login
+        if: github.ref_type == 'tag'
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ds5678
+
       - name: Push to NuGet.org
         if: github.ref_type == 'tag'
-        run: dotnet nuget push ./*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.NUGET_API_KEY }} --skip-duplicate
+        run: dotnet nuget push ./*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --skip-duplicate
 
       - name: Release
         uses: softprops/action-gh-release@v2
