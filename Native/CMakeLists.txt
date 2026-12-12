@@ -55,8 +55,10 @@ generate_export_header(LLVM
     EXPORT_FILE_NAME LLVM_export.h
 )
 
-# On Windows, link against ntdll
+# On Windows, link against ntdll, zlib, and zstd
 if(WIN32)
+    find_package(ZLIB REQUIRED)
+    find_package(zstd REQUIRED CONFIG)
     target_link_libraries(LLVM PRIVATE ntdll)
 endif()
 
@@ -108,4 +110,8 @@ list(REMOVE_ITEM ALL_LIBS "${LLVM_LIB_DIR}/libbolt_rt_instr${LIB_EXT}")
 foreach(LIB IN LISTS ALL_LIBS)
     target_link_libraries(LLVM PRIVATE "${LIB}")
 endforeach()
+
+if(WIN32)
+    target_link_libraries(LLVM PRIVATE ZLIB::ZLIB zstd::libzstd_static)
+endif()
 
