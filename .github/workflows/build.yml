@@ -187,7 +187,7 @@ jobs:
         run: dotnet nuget push ./*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --skip-duplicate
 
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         if: github.ref_type == 'tag' && github.repository == 'AssetRipper/AssetRipper.Bindings.LLVM'
         with:
           generate_release_notes: true
