@@ -6,7 +6,7 @@
 		<PackageId>AssetRipper.Bindings.LLVM</PackageId>
 		<Description>Multi-platform bindings for libLLVM</Description>
 
-		<NoWarn>$(NoWarn);SYSLIB1054</NoWarn>
+		<NoWarn>$(NoWarn);SYSLIB1054;CS8981</NoWarn>
 	</PropertyGroup>
 
 	<ItemGroup>
