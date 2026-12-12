@@ -86,7 +86,7 @@ jobs:
 
       - name: Upload Artifacts (Windows)
         if: matrix.config.runtime == 'win-x64' || matrix.config.runtime == 'win-arm64'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: libLLVM_${{ matrix.config.runtime }}
           path: ./Native/build/Release/libLLVM.dll
@@ -94,7 +94,7 @@ jobs:
 
       - name: Upload Artifacts (MacOS)
         if: matrix.config.runtime == 'osx-arm64'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: libLLVM_${{ matrix.config.runtime }}
           path: ./Native/build/libLLVM.dylib
@@ -102,7 +102,7 @@ jobs:
 
       - name: Upload Artifacts (Linux)
         if: matrix.config.runtime == 'linux-x64' || matrix.config.runtime == 'linux-arm64'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: libLLVM_${{ matrix.config.runtime }}
           path: ./Native/build/libLLVM.so
@@ -170,7 +170,7 @@ jobs:
           mv ./**/bin/Release/*.nupkg ./
 
       - name: Upload NuGet Packages
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: Packages
           path: ./*.nupkg
