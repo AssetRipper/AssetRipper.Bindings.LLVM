@@ -18,11 +18,11 @@ jobs:
     strategy:
       matrix:
         config:
-          - { os: windows-latest, runtime: win-x64 }
-          - { os: windows-latest, runtime: win-arm64 }
-          - { os: ubuntu-24.04, runtime: linux-x64 }
-          - { os: ubuntu-24.04-arm, runtime: linux-arm64 }
-          - { os: macos-latest, runtime: osx-arm64 }
+          - { os: windows-latest, runtime: win-x64, llvm-url: '' }
+          - { os: windows-latest, runtime: win-arm64, llvm-url: '' }
+          - { os: ubuntu-24.04, runtime: linux-x64, llvm-url: 'https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-Linux-X64.tar.xz' }
+          - { os: ubuntu-24.04-arm, runtime: linux-arm64, llvm-url: 'https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-Linux-ARM64.tar.xz' }
+          - { os: macos-latest, runtime: osx-arm64, llvm-url: 'https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/LLVM-23.1.5-macOS-ARM64.tar.xz' }
 
     steps:
       - uses: actions/checkout@v6
@@ -44,8 +44,12 @@ jobs:
       - name: Set up Clang
         if: matrix.config.runtime == 'linux-x64' || matrix.config.runtime == 'linux-arm64' || matrix.config.runtime == 'osx-arm64'
         uses: KyleMayes/install-llvm-action@v2
+        # https://github.com/KyleMayes/install-llvm-action/issues/97
+        env:
+          FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
         with:
           version: "23.1.5"
+          force-url: ${{ matrix.config.llvm-url }}
 
       - name: Set LLVM Path
         id: get-llvm-path
