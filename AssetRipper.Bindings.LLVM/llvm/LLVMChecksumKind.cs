@@ -5,8 +5,9 @@
 
 namespace LLVMSharp.Interop;
 
-public enum LLVMLandingPadClauseTy
+public enum LLVMChecksumKind
 {
-    LLVMLandingPadCatch,
-    LLVMLandingPadFilter,
+    CSK_MD5,
+    CSK_SHA1,
+    CSK_SHA256,
 }

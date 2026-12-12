@@ -27,4 +27,5 @@ public enum LLVMTypeKind
     LLVMBFloatTypeKind = 18,
     LLVMX86_AMXTypeKind = 19,
     LLVMTargetExtTypeKind = 20,
+    LLVMByteTypeKind = 21,
 }

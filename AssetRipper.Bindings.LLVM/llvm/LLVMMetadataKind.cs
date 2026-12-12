@@ -43,4 +43,6 @@ public enum LLVMMetadataKind
     LLVMDIGenericSubrangeMetadataKind,
     LLVMDIArgListMetadataKind,
     LLVMDIAssignIDMetadataKind,
+    LLVMDISubrangeTypeMetadataKind,
+    LLVMDIFixedPointTypeMetadataKind,
 }

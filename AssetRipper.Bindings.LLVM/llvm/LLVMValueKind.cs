@@ -26,6 +26,7 @@ public enum LLVMValueKind
     LLVMConstantDataArrayValueKind,
     LLVMConstantDataVectorValueKind,
     LLVMConstantIntValueKind,
+    LLVMConstantByteValueKind,
     LLVMConstantFPValueKind,
     LLVMConstantPointerNullValueKind,
     LLVMConstantTokenNoneValueKind,

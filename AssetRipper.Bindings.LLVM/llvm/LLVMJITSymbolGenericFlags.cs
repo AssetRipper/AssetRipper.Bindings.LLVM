@@ -11,8 +11,8 @@ namespace LLVMSharp.Interop;
 public enum LLVMJITSymbolGenericFlags
 {
     LLVMJITSymbolGenericFlagsNone = 0,
-    LLVMJITSymbolGenericFlagsExported = 1 << 0,
-    LLVMJITSymbolGenericFlagsWeak = 1 << 1,
-    LLVMJITSymbolGenericFlagsCallable = 1 << 2,
-    LLVMJITSymbolGenericFlagsMaterializationSideEffectsOnly = 1 << 3,
+    LLVMJITSymbolGenericFlagsExported = ((int)(1U << 0)),
+    LLVMJITSymbolGenericFlagsWeak = ((int)(1U << 1)),
+    LLVMJITSymbolGenericFlagsCallable = ((int)(1U << 2)),
+    LLVMJITSymbolGenericFlagsMaterializationSideEffectsOnly = ((int)(1U << 3)),
 }

@@ -7,6 +7,6 @@ namespace LLVMSharp.Interop;
 
 public enum LLVMAttributeIndex
 {
-    LLVMAttributeReturnIndex = 0,
+    LLVMAttributeReturnIndex = ((int)(0U)),
     LLVMAttributeFunctionIndex = -1,
 }

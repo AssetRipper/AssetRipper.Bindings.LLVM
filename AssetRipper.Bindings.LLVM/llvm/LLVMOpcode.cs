@@ -8,7 +8,8 @@ namespace LLVMSharp.Interop;
 public enum LLVMOpcode
 {
     LLVMRet = 1,
-    LLVMBr = 2,
+    LLVMUncondBr = 70,
+    LLVMCondBr = 71,
     LLVMSwitch = 3,
     LLVMIndirectBr = 4,
     LLVMInvoke = 5,
@@ -47,6 +48,7 @@ public enum LLVMOpcode
     LLVMFPTrunc = 37,
     LLVMFPExt = 38,
     LLVMPtrToInt = 39,
+    LLVMPtrToAddr = 69,
     LLVMIntToPtr = 40,
     LLVMBitCast = 41,
     LLVMAddrSpaceCast = 60,

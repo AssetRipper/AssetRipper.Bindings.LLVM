@@ -28,4 +28,6 @@ public enum LLVMAtomicRMWBinOp
     LLVMAtomicRMWBinOpUSubSat,
     LLVMAtomicRMWBinOpFMaximum,
     LLVMAtomicRMWBinOpFMinimum,
+    LLVMAtomicRMWBinOpFMaximumNum,
+    LLVMAtomicRMWBinOpFMinimumNum,
 }

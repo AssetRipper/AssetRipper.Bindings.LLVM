@@ -23,4 +23,5 @@ public enum LLVMBinaryType
     LLVMBinaryTypeMachO64B,
     LLVMBinaryTypeWasm,
     LLVMBinaryTypeOffload,
+    LLVMBinaryTypeDXcontainer,
 }
