@@ -275,7 +275,7 @@ LLVMValueRef llvmsharp_DISubrange_getCount(LLVMMetadataRef subrange)
 void llvmsharp_DISubroutineType_getTypeArray(LLVMMetadataRef subroutine_type, LLVMMetadataRef** out_buffer, int32_t* out_size)
 {
     DISubroutineType* unwrapped = unwrap<DISubroutineType>(subroutine_type);
-    DITypeRefArray array = unwrapped->getTypeArray();
+    DITypeArray array = unwrapped->getTypeArray();
     int32_t size = array.size();
 
     LLVMMetadataRef* buffer = (LLVMMetadataRef*)malloc(size * sizeof(LLVMMetadataRef));
