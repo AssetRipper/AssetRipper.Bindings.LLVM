@@ -176,18 +176,18 @@ jobs:
           path: ./*.nupkg
 
       - name: NuGet login
-        if: github.ref_type == 'tag'
+        if: github.ref_type == 'tag' && github.repository == 'AssetRipper/AssetRipper.Bindings.LLVM'
         id: nuget-login
         uses: NuGet/login@v1
         with:
           user: ds5678
 
       - name: Push to NuGet.org
-        if: github.ref_type == 'tag'
+        if: github.ref_type == 'tag' && github.repository == 'AssetRipper/AssetRipper.Bindings.LLVM'
         run: dotnet nuget push ./*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --skip-duplicate
 
       - name: Release
         uses: softprops/action-gh-release@v2
-        if: github.ref_type == 'tag'
+        if: github.ref_type == 'tag' && github.repository == 'AssetRipper/AssetRipper.Bindings.LLVM'
         with:
           generate_release_notes: true
