@@ -10,25 +10,26 @@ namespace AssetRipper.Bindings.LLVM.Exports;
 
 internal class Program
 {
-	static void Main(string[] args)
+	static int Main(string[] args)
 	{
 		if (args.Length != 2)
 		{
-			Console.WriteLine("This program takes exactly two arguments: the path to the pe assembly and the path to the output file.");
-			return;
+			Console.Error.WriteLine("This program takes exactly two arguments: the path to the PE binary and the path to the output directory.");
+			return 2;
 		}
 
 		try
 		{
-			Run(args[0], args[1]);
+			return Run(args[0], args[1]);
 		}
 		catch (Exception ex)
 		{
-			Console.WriteLine(ex.ToString());
+			Console.Error.WriteLine(ex.ToString());
+			return 3;
 		}
 	}
 
-	private static void Run(string path, string outputDirectory)
+	private static int Run(string path, string outputDirectory)
 	{
 		if (TryLoadPEImage(path, out PEImage? peImage))
 		{
@@ -37,10 +38,12 @@ internal class Program
 			WriteModuleDefinition(outputDirectory, exports);
 			WriteExportsMap(outputDirectory, exports);
 			WriteExportsList(outputDirectory, exports);
+			return 0;
 		}
 		else
 		{
 			Console.WriteLine($"Failed to load binary from path: {path}");
+			return 1;
 		}
 	}
 

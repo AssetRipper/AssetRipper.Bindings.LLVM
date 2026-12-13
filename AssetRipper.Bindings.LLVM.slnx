@@ -19,6 +19,7 @@
   </Folder>
   <Folder Name="/Solution Items/Workflows/">
     <File Path=".github/workflows/build.yml" />
+    <File Path=".github/workflows/verify-no-changes.yml" />
   </Folder>
   <Project Path="AssetRipper.Bindings.CGenerator/AssetRipper.Bindings.CGenerator.csproj" />
   <Project Path="AssetRipper.Bindings.LLVM.Downloader/AssetRipper.Bindings.LLVM.Downloader.csproj" />

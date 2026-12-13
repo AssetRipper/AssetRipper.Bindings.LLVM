@@ -99,6 +99,10 @@ internal static class Program
 
 					// We need to delete files like LLVM-C.lib because they have duplicate symbols.
 					filesToDelete.Add(Path.Join(outputDirectory, "lib", Path.GetFileNameWithoutExtension(key) + ".lib"));
+					if (key == "bin/LLVM-C.dll")
+					{
+						reader.WriteEntryToDirectory(outputDirectory, options);
+					}
 				}
 				else if (key.StartsWith("lib/"))
 				{

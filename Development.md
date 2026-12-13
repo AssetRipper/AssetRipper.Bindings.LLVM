@@ -28,3 +28,8 @@ Generate bindings for custom native code additions.
 ```text
 ClangSharpPInvokeGenerator @GenerateLLVMSharp.rsp
 ```
+
+## Generating exports files
+
+For Windows targets, the LLVM downloader also extracts `bin\LLVM-C.dll`. It can
+be used as input to the exports generator to update the files in `Native`.
