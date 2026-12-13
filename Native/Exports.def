@@ -149,6 +149,7 @@ EXPORTS
     LLVMBuilderGetDefaultFPMathTag
     LLVMBuilderSetDefaultFPMathTag
     LLVMByteOrder
+    LLVMByteTypeInContext
     LLVMCallFrameAlignmentOfType
     LLVMCanValueUseFastMathFlags
     LLVMCantFail
@@ -160,8 +161,14 @@ EXPORTS
     LLVMConstArray
     LLVMConstArray2
     LLVMConstBitCast
+    LLVMConstByte
+    LLVMConstByteGetSExtValue
+    LLVMConstByteGetZExtValue
+    LLVMConstByteOfArbitraryPrecision
+    LLVMConstByteOfStringAndSize
     LLVMConstDataArray
     LLVMConstExtractElement
+    LLVMConstFPFromBits
     LLVMConstGEP2
     LLVMConstGEPWithNoWrapFlags
     LLVMConstInBoundsGEP2
@@ -226,6 +233,7 @@ EXPORTS
     LLVMCreateConstantRangeAttribute
     LLVMCreateDIBuilder
     LLVMCreateDIBuilderDisallowUnresolved
+    LLVMCreateDenormalFPEnvAttribute
     LLVMCreateDisasm
     LLVMCreateDisasmCPU
     LLVMCreateDisasmCPUFeatures
@@ -277,6 +285,7 @@ EXPORTS
     LLVMDIBuilderCreateEnumeratorOfArbitraryPrecision
     LLVMDIBuilderCreateExpression
     LLVMDIBuilderCreateFile
+    LLVMDIBuilderCreateFileWithChecksum
     LLVMDIBuilderCreateForwardDecl
     LLVMDIBuilderCreateFunction
     LLVMDIBuilderCreateGlobalVariableExpression
@@ -345,6 +354,11 @@ EXPORTS
     LLVMDIVariableGetFile
     LLVMDIVariableGetLine
     LLVMDIVariableGetScope
+    LLVMDbgRecordGetDebugLoc
+    LLVMDbgRecordGetKind
+    LLVMDbgVariableRecordGetExpression
+    LLVMDbgVariableRecordGetValue
+    LLVMDbgVariableRecordGetVariable
     LLVMDebugMetadataVersion
     LLVMDeleteBasicBlock
     LLVMDeleteFunction
@@ -423,6 +437,7 @@ EXPORTS
     LLVMGetBufferSize
     LLVMGetBufferStart
     LLVMGetBuilderContext
+    LLVMGetByteTypeWidth
     LLVMGetCallBrDefaultDest
     LLVMGetCallBrIndirectDest
     LLVMGetCallBrNumIndirectDests
@@ -581,6 +596,7 @@ EXPORTS
     LLVMGetOperandBundleTag
     LLVMGetOperandUse
     LLVMGetOrInsertComdat
+    LLVMGetOrInsertFunction
     LLVMGetOrInsertNamedMetadata
     LLVMGetOrdering
     LLVMGetParam
@@ -628,6 +644,7 @@ EXPORTS
     LLVMGetSubprogram
     LLVMGetSubtypes
     LLVMGetSuccessor
+    LLVMGetSwitchCaseValue
     LLVMGetSwitchDefaultDest
     LLVMGetSymbolAddress
     LLVMGetSymbolName
@@ -670,6 +687,8 @@ EXPORTS
     LLVMGetVisibility
     LLVMGetVolatile
     LLVMGetWeak
+    LLVMGlobalAddDebugInfo
+    LLVMGlobalAddMetadata
     LLVMGlobalClearMetadata
     LLVMGlobalCopyAllMetadata
     LLVMGlobalEraseMetadata
@@ -780,9 +799,11 @@ EXPORTS
     LLVMIsACleanupPadInst
     LLVMIsACleanupReturnInst
     LLVMIsACmpInst
+    LLVMIsACondBrInst
     LLVMIsAConstant
     LLVMIsAConstantAggregateZero
     LLVMIsAConstantArray
+    LLVMIsAConstantByte
     LLVMIsAConstantDataArray
     LLVMIsAConstantDataSequential
     LLVMIsAConstantDataVector
@@ -848,6 +869,7 @@ EXPORTS
     LLVMIsAUIToFPInst
     LLVMIsAUnaryInstruction
     LLVMIsAUnaryOperator
+    LLVMIsAUncondBrInst
     LLVMIsAUndefValue
     LLVMIsAUnreachableInst
     LLVMIsAUser
@@ -928,8 +950,10 @@ EXPORTS
     LLVMOrcCreateNewThreadSafeContext
     LLVMOrcCreateNewThreadSafeContextFromLLVMContext
     LLVMOrcCreateNewThreadSafeModule
+    LLVMOrcCreateObjectLinkingLayerWithInProcessMemoryManager
     LLVMOrcCreateRTDyldObjectLinkingLayerWithMCJITMemoryManagerLikeCallbacks
     LLVMOrcCreateRTDyldObjectLinkingLayerWithSectionMemoryManager
+    LLVMOrcCreateRTDyldObjectLinkingLayerWithSectionMemoryManagerReserveAlloc
     LLVMOrcCreateStaticLibrarySearchGeneratorForPath
     LLVMOrcDisposeCSymbolFlagsMap
     LLVMOrcDisposeDefinitionGenerator
@@ -1015,6 +1039,7 @@ EXPORTS
     LLVMParseBitcodeInContext2
     LLVMParseCommandLineOptions
     LLVMParseIRInContext
+    LLVMParseIRInContext2
     LLVMPassBuilderOptionsSetAAPipeline
     LLVMPassBuilderOptionsSetCallGraphProfile
     LLVMPassBuilderOptionsSetDebugLogging
@@ -1143,6 +1168,7 @@ EXPORTS
     LLVMSetSourceFileName
     LLVMSetSubprogram
     LLVMSetSuccessor
+    LLVMSetSwitchCaseValue
     LLVMSetTailCall
     LLVMSetTailCallKind
     LLVMSetTarget

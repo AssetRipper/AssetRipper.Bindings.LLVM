@@ -150,6 +150,7 @@
         LLVMBuilderGetDefaultFPMathTag;
         LLVMBuilderSetDefaultFPMathTag;
         LLVMByteOrder;
+        LLVMByteTypeInContext;
         LLVMCallFrameAlignmentOfType;
         LLVMCanValueUseFastMathFlags;
         LLVMCantFail;
@@ -161,8 +162,14 @@
         LLVMConstArray;
         LLVMConstArray2;
         LLVMConstBitCast;
+        LLVMConstByte;
+        LLVMConstByteGetSExtValue;
+        LLVMConstByteGetZExtValue;
+        LLVMConstByteOfArbitraryPrecision;
+        LLVMConstByteOfStringAndSize;
         LLVMConstDataArray;
         LLVMConstExtractElement;
+        LLVMConstFPFromBits;
         LLVMConstGEP2;
         LLVMConstGEPWithNoWrapFlags;
         LLVMConstInBoundsGEP2;
@@ -227,6 +234,7 @@
         LLVMCreateConstantRangeAttribute;
         LLVMCreateDIBuilder;
         LLVMCreateDIBuilderDisallowUnresolved;
+        LLVMCreateDenormalFPEnvAttribute;
         LLVMCreateDisasm;
         LLVMCreateDisasmCPU;
         LLVMCreateDisasmCPUFeatures;
@@ -278,6 +286,7 @@
         LLVMDIBuilderCreateEnumeratorOfArbitraryPrecision;
         LLVMDIBuilderCreateExpression;
         LLVMDIBuilderCreateFile;
+        LLVMDIBuilderCreateFileWithChecksum;
         LLVMDIBuilderCreateForwardDecl;
         LLVMDIBuilderCreateFunction;
         LLVMDIBuilderCreateGlobalVariableExpression;
@@ -346,6 +355,11 @@
         LLVMDIVariableGetFile;
         LLVMDIVariableGetLine;
         LLVMDIVariableGetScope;
+        LLVMDbgRecordGetDebugLoc;
+        LLVMDbgRecordGetKind;
+        LLVMDbgVariableRecordGetExpression;
+        LLVMDbgVariableRecordGetValue;
+        LLVMDbgVariableRecordGetVariable;
         LLVMDebugMetadataVersion;
         LLVMDeleteBasicBlock;
         LLVMDeleteFunction;
@@ -424,6 +438,7 @@
         LLVMGetBufferSize;
         LLVMGetBufferStart;
         LLVMGetBuilderContext;
+        LLVMGetByteTypeWidth;
         LLVMGetCallBrDefaultDest;
         LLVMGetCallBrIndirectDest;
         LLVMGetCallBrNumIndirectDests;
@@ -582,6 +597,7 @@
         LLVMGetOperandBundleTag;
         LLVMGetOperandUse;
         LLVMGetOrInsertComdat;
+        LLVMGetOrInsertFunction;
         LLVMGetOrInsertNamedMetadata;
         LLVMGetOrdering;
         LLVMGetParam;
@@ -629,6 +645,7 @@
         LLVMGetSubprogram;
         LLVMGetSubtypes;
         LLVMGetSuccessor;
+        LLVMGetSwitchCaseValue;
         LLVMGetSwitchDefaultDest;
         LLVMGetSymbolAddress;
         LLVMGetSymbolName;
@@ -671,6 +688,8 @@
         LLVMGetVisibility;
         LLVMGetVolatile;
         LLVMGetWeak;
+        LLVMGlobalAddDebugInfo;
+        LLVMGlobalAddMetadata;
         LLVMGlobalClearMetadata;
         LLVMGlobalCopyAllMetadata;
         LLVMGlobalEraseMetadata;
@@ -781,9 +800,11 @@
         LLVMIsACleanupPadInst;
         LLVMIsACleanupReturnInst;
         LLVMIsACmpInst;
+        LLVMIsACondBrInst;
         LLVMIsAConstant;
         LLVMIsAConstantAggregateZero;
         LLVMIsAConstantArray;
+        LLVMIsAConstantByte;
         LLVMIsAConstantDataArray;
         LLVMIsAConstantDataSequential;
         LLVMIsAConstantDataVector;
@@ -849,6 +870,7 @@
         LLVMIsAUIToFPInst;
         LLVMIsAUnaryInstruction;
         LLVMIsAUnaryOperator;
+        LLVMIsAUncondBrInst;
         LLVMIsAUndefValue;
         LLVMIsAUnreachableInst;
         LLVMIsAUser;
@@ -929,8 +951,10 @@
         LLVMOrcCreateNewThreadSafeContext;
         LLVMOrcCreateNewThreadSafeContextFromLLVMContext;
         LLVMOrcCreateNewThreadSafeModule;
+        LLVMOrcCreateObjectLinkingLayerWithInProcessMemoryManager;
         LLVMOrcCreateRTDyldObjectLinkingLayerWithMCJITMemoryManagerLikeCallbacks;
         LLVMOrcCreateRTDyldObjectLinkingLayerWithSectionMemoryManager;
+        LLVMOrcCreateRTDyldObjectLinkingLayerWithSectionMemoryManagerReserveAlloc;
         LLVMOrcCreateStaticLibrarySearchGeneratorForPath;
         LLVMOrcDisposeCSymbolFlagsMap;
         LLVMOrcDisposeDefinitionGenerator;
@@ -1016,6 +1040,7 @@
         LLVMParseBitcodeInContext2;
         LLVMParseCommandLineOptions;
         LLVMParseIRInContext;
+        LLVMParseIRInContext2;
         LLVMPassBuilderOptionsSetAAPipeline;
         LLVMPassBuilderOptionsSetCallGraphProfile;
         LLVMPassBuilderOptionsSetDebugLogging;
@@ -1144,6 +1169,7 @@
         LLVMSetSourceFileName;
         LLVMSetSubprogram;
         LLVMSetSuccessor;
+        LLVMSetSwitchCaseValue;
         LLVMSetTailCall;
         LLVMSetTailCallKind;
         LLVMSetTarget;
