@@ -9,36 +9,6 @@ public unsafe partial struct LLVMTypeRef(IntPtr handle) : IEquatable<LLVMTypeRef
 {
     public IntPtr Handle = handle;
 
-    public static LLVMTypeRef BFloat => LLVM.BFloatType();
-
-    public static LLVMTypeRef Double => LLVM.DoubleType();
-
-    public static LLVMTypeRef Float => LLVM.FloatType();
-
-    public static LLVMTypeRef FP128 => LLVM.FP128Type();
-
-    public static LLVMTypeRef Half => LLVM.HalfType();
-
-    public static LLVMTypeRef Int1 => LLVM.Int1Type();
-
-    public static LLVMTypeRef Int8 => LLVM.Int8Type();
-
-    public static LLVMTypeRef Int16 => LLVM.Int16Type();
-
-    public static LLVMTypeRef Int32 => LLVM.Int32Type();
-
-    public static LLVMTypeRef Int64 => LLVM.Int64Type();
-
-    public static LLVMTypeRef Label => LLVM.LabelType();
-
-    public static LLVMTypeRef PPCFP128 => LLVM.PPCFP128Type();
-
-    public static LLVMTypeRef Void => LLVM.VoidType();
-
-    public static LLVMTypeRef X86FP80 => LLVM.X86FP80Type();
-
-    public static LLVMTypeRef X86AMX => LLVM.X86AMXType();
-
     [DebuggerBrowsable(DebuggerBrowsableState.Never)] // Justification: causes native allocation
     public readonly LLVMValueRef AlignOf => (Handle != IntPtr.Zero) ? LLVM.AlignOf(this) : default;
 
@@ -125,21 +95,21 @@ public unsafe partial struct LLVMTypeRef(IntPtr handle) : IEquatable<LLVMTypeRef
 
     public static LLVMTypeRef CreateArray2(LLVMTypeRef ElementType, ulong ElementCount) => LLVM.ArrayType2(ElementType, ElementCount);
 
-    public static LLVMTypeRef CreateInt(uint NumBits) => LLVM.IntType(NumBits);
+    public static LLVMTypeRef CreateInt(LLVMContextRef context, uint NumBits) => LLVM.IntTypeInContext(context, NumBits);
 
-    public static LLVMTypeRef CreateIntPtr(LLVMTargetDataRef TD) => LLVM.IntPtrType(TD);
+    public static LLVMTypeRef CreateIntPtr(LLVMContextRef context, LLVMTargetDataRef TD) => LLVM.IntPtrTypeInContext(context, TD);
 
-    public static LLVMTypeRef CreateIntPtrForAS(LLVMTargetDataRef TD, uint AS) => LLVM.IntPtrTypeForAS(TD, AS);
+    public static LLVMTypeRef CreateIntPtrForAS(LLVMContextRef context, LLVMTargetDataRef TD, uint AS) => LLVM.IntPtrTypeForASInContext(context, TD, AS);
 
     public static LLVMTypeRef CreatePointer(LLVMTypeRef ElementType, uint AddressSpace) => LLVM.PointerType(ElementType, AddressSpace);
 
-    public static LLVMTypeRef CreateStruct(LLVMTypeRef[] ElementTypes, bool Packed) => CreateStruct(ElementTypes.AsSpan(), Packed);
+    public static LLVMTypeRef CreateStruct(LLVMContextRef context, LLVMTypeRef[] ElementTypes, bool Packed) => CreateStruct(context, ElementTypes.AsSpan(), Packed);
 
-    public static LLVMTypeRef CreateStruct(ReadOnlySpan<LLVMTypeRef> ElementTypes, bool Packed)
+    public static LLVMTypeRef CreateStruct(LLVMContextRef context, ReadOnlySpan<LLVMTypeRef> ElementTypes, bool Packed)
     {
         fixed (LLVMTypeRef* pElementTypes = ElementTypes)
         {
-            return LLVM.StructType((LLVMOpaqueType**)pElementTypes, (uint)ElementTypes.Length, Packed ? 1 : 0);
+            return LLVM.StructTypeInContext(context, (LLVMOpaqueType**)pElementTypes, (uint)ElementTypes.Length, Packed ? 1 : 0);
         }
     }
 

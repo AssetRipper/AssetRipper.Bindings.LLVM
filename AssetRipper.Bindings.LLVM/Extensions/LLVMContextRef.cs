@@ -9,8 +9,6 @@ public unsafe partial struct LLVMContextRef(IntPtr handle) : IDisposable, IEquat
 {
     public IntPtr Handle = handle;
 
-    public static LLVMContextRef Global => LLVM.GetGlobalContext();
-
     public readonly LLVMTypeRef BFloatType => (Handle != IntPtr.Zero) ? LLVM.BFloatTypeInContext(this) : default;
 
     public readonly LLVMTypeRef DoubleType => (Handle != IntPtr.Zero) ? LLVM.DoubleTypeInContext(this) : default;
@@ -62,6 +60,16 @@ public unsafe partial struct LLVMContextRef(IntPtr handle) : IDisposable, IEquat
     public readonly LLVMBuilderRef CreateBuilder() => LLVMBuilderRef.Create(this);
 
     public readonly LLVMMetadataRef CreateDebugLocation(uint Line, uint Column, LLVMMetadataRef Scope, LLVMMetadataRef InlinedAt) => LLVM.DIBuilderCreateDebugLocation(this, Line, Column, Scope, InlinedAt);
+
+    public readonly LLVMValueRef CreateMDNode(LLVMValueRef[] Vals) => CreateMDNode(Vals.AsSpan());
+
+    public readonly LLVMValueRef CreateMDNode(ReadOnlySpan<LLVMValueRef> Vals)
+    {
+        fixed (LLVMValueRef* pVals = Vals)
+        {
+            return LLVM.MDNodeInContext(this, (LLVMOpaqueValue**)pVals, (uint)Vals.Length);
+        }
+    }
 
     public readonly LLVMModuleRef CreateModuleWithName(string ModuleID) => CreateModuleWithName(ModuleID.AsSpan());
 

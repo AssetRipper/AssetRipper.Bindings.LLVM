@@ -44,7 +44,7 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
     {
         get
         {
-            return (IsABranchInst != null) ? LLVM.GetCondition(this) : default;
+            return (IsACondBrInst != null) ? LLVM.GetCondition(this) : default;
         }
 
         set
@@ -231,8 +231,6 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
 
     public readonly LLVMValueRef IsABlockAddress => LLVM.IsABlockAddress(this);
 
-    public readonly LLVMValueRef IsABranchInst => LLVM.IsABranchInst(this);
-
     public readonly LLVMValueRef IsACallBrInst => LLVM.IsACallBrInst(this);
 
     public readonly LLVMValueRef IsACallInst => LLVM.IsACallInst(this);
@@ -250,6 +248,8 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
     public readonly LLVMValueRef IsACleanupReturnInst => LLVM.IsACleanupReturnInst(this);
 
     public readonly LLVMValueRef IsACmpInst => LLVM.IsACmpInst(this);
+
+    public readonly LLVMValueRef IsACondBrInst => LLVM.IsACondBrInst(this);
 
     public readonly LLVMValueRef IsAConstant => LLVM.IsAConstant(this);
 
@@ -385,6 +385,8 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
 
     public readonly LLVMValueRef IsAUnaryOperator => LLVM.IsAUnaryOperator(this);
 
+    public readonly LLVMValueRef IsAUncondBrInst => LLVM.IsAUncondBrInst(this);
+
     public readonly LLVMValueRef IsAUndefValue => LLVM.IsAUndefValue(this);
 
     public readonly LLVMValueRef IsAUnreachableInst => LLVM.IsAUnreachableInst(this);
@@ -412,7 +414,7 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
         }
     }
 
-    public readonly bool IsConditional => (IsABranchInst != null) && LLVM.IsConditional(this) != 0;
+    public readonly bool IsConditional => (IsACondBrInst != null) && LLVM.IsConditional(this) != 0;
 
     public readonly bool IsConstant => (Handle != IntPtr.Zero) && LLVM.IsConstant(this) != 0;
 
@@ -815,13 +817,13 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
 
     public static LLVMValueRef CreateConstShuffleVector(LLVMValueRef VectorAConstant, LLVMValueRef VectorBConstant, LLVMValueRef MaskConstant) => LLVM.ConstShuffleVector(VectorAConstant, VectorBConstant, MaskConstant);
 
-    public static LLVMValueRef CreateConstStruct(LLVMValueRef[] ConstantVals, bool Packed) => CreateConstStruct(ConstantVals.AsSpan(), Packed);
+    public static LLVMValueRef CreateConstStruct(LLVMContextRef context, LLVMValueRef[] ConstantVals, bool Packed) => CreateConstStruct(context, ConstantVals.AsSpan(), Packed);
 
-    public static LLVMValueRef CreateConstStruct(ReadOnlySpan<LLVMValueRef> ConstantVals, bool Packed)
+    public static LLVMValueRef CreateConstStruct(LLVMContextRef context, ReadOnlySpan<LLVMValueRef> ConstantVals, bool Packed)
     {
         fixed (LLVMValueRef* pConstantVals = ConstantVals)
         {
-            return LLVM.ConstStruct((LLVMOpaqueValue**)pConstantVals, (uint)ConstantVals.Length, Packed ? 1 : 0);
+            return LLVM.ConstStructInContext(context, (LLVMOpaqueValue**)pConstantVals, (uint)ConstantVals.Length, Packed ? 1 : 0);
         }
     }
 
@@ -842,16 +844,6 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
     }
 
     public static LLVMValueRef CreateConstXor(LLVMValueRef LHSConstant, LLVMValueRef RHSConstant) => LLVM.ConstXor(LHSConstant, RHSConstant);
-
-    public static LLVMValueRef CreateMDNode(LLVMValueRef[] Vals) => CreateMDNode(Vals.AsSpan());
-
-    public static LLVMValueRef CreateMDNode(ReadOnlySpan<LLVMValueRef> Vals)
-    {
-        fixed (LLVMValueRef* pVals = Vals)
-        {
-            return LLVM.MDNode((LLVMOpaqueValue**)pVals, (uint)Vals.Length);
-        }
-    }
 
     public readonly void AddCase(LLVMValueRef OnVal, LLVMBasicBlockRef Dest) => LLVM.AddCase(this, OnVal, Dest);
 
@@ -884,7 +876,7 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
     public readonly LLVMBasicBlockRef AppendBasicBlock(ReadOnlySpan<char> Name)
     {
         using var marshaledName = new MarshaledString(Name);
-        return LLVM.AppendBasicBlock(this, marshaledName);
+        return LLVM.AppendBasicBlockInContext(Context, this, marshaledName);
     }
 
     public readonly LLVMBasicBlockRef AsBasicBlock() => LLVM.ValueAsBasicBlock(this);

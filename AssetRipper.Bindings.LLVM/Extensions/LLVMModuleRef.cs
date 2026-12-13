@@ -119,12 +119,12 @@ public unsafe partial struct LLVMModuleRef(IntPtr handle) : IDisposable, IEquata
 
     public static bool operator !=(LLVMModuleRef left, LLVMModuleRef right) => !(left == right);
 
-    public static LLVMModuleRef CreateWithName(string ModuleID) => CreateWithName(ModuleID.AsSpan());
+    public static LLVMModuleRef CreateWithName(LLVMContextRef context, string ModuleID) => CreateWithName(context, ModuleID.AsSpan());
 
-    public static LLVMModuleRef CreateWithName(ReadOnlySpan<char> ModuleID)
+    public static LLVMModuleRef CreateWithName(LLVMContextRef context, ReadOnlySpan<char> ModuleID)
     {
         using var marshaledModuleID = new MarshaledString(ModuleID);
-        return LLVM.ModuleCreateWithName(marshaledModuleID);
+        return LLVM.ModuleCreateWithNameInContext(marshaledModuleID, context);
     }
 
     public readonly LLVMValueRef AddAlias2(LLVMTypeRef ValueTy, uint AddrSpace, LLVMValueRef Aliasee, string Name) => AddAlias2(ValueTy, AddrSpace, Aliasee, Name.AsSpan());
@@ -161,7 +161,7 @@ public unsafe partial struct LLVMModuleRef(IntPtr handle) : IDisposable, IEquata
 
     public readonly void AddModuleFlag(string FlagName, LLVMModuleFlagBehavior Behavior, uint ValAsUInt)
     {
-        LLVMOpaqueValue* valAsValueRef = LLVMValueRef.CreateConstInt(LLVMTypeRef.Int32, ValAsUInt);
+        LLVMOpaqueValue* valAsValueRef = LLVMValueRef.CreateConstInt(Context.Int32Type, ValAsUInt);
         AddModuleFlag(FlagName, Behavior, valAsValueRef);
     }
 

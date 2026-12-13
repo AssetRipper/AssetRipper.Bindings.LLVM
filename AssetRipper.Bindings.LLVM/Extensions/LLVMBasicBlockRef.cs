@@ -70,14 +70,6 @@ public unsafe partial struct LLVMBasicBlockRef(IntPtr handle) : IEquatable<LLVMB
 
     public override readonly int GetHashCode() => Handle.GetHashCode();
 
-    public readonly LLVMBasicBlockRef InsertBasicBlock(string Name) => InsertBasicBlock(Name.AsSpan());
-
-    public readonly LLVMBasicBlockRef InsertBasicBlock(ReadOnlySpan<char> Name)
-    {
-        using var marshaledName = new MarshaledString(Name);
-        return LLVM.InsertBasicBlock(this, marshaledName);
-    }
-
     public readonly void MoveAfter(LLVMBasicBlockRef MovePos) => LLVM.MoveBasicBlockAfter(this, MovePos);
 
     public readonly void MoveBefore(LLVMBasicBlockRef MovePos) => LLVM.MoveBasicBlockBefore(this, MovePos);
