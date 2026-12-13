@@ -909,7 +909,7 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
         }
 
         nuint metadataCount = 0;
-        var ptr = LLVM.InstructionGetAllMetadataOtherThanDebugLoc(this, &metadataCount);
+        LLVMValueMetadataEntry* ptr = LLVM.InstructionGetAllMetadataOtherThanDebugLoc(this, &metadataCount);
 
         LLVMMetadataRef[] metadataArray;
         if (metadataCount == 0)

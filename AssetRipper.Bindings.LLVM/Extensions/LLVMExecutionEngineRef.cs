@@ -42,7 +42,7 @@ public unsafe partial struct LLVMExecutionEngineRef(IntPtr handle) : IDisposable
 
     public readonly LLVMValueRef FindFunction(ReadOnlySpan<char> Name)
     {
-        if (!TryFindFunction(Name, out var Fn))
+        if (!TryFindFunction(Name, out LLVMValueRef Fn))
         {
             throw new ExternalException();
         }

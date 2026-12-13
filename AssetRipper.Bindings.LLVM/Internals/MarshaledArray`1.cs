@@ -28,7 +28,7 @@ public unsafe ref struct MarshaledArray<T, U>
 
             for (int i = 0; i < inputs.Length; i++)
             {
-                var input = inputs[i];
+                T? input = inputs[i];
                 value[i] = marshal(input);
             }
         }

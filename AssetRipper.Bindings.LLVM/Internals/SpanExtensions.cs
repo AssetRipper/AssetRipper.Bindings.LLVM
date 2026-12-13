@@ -10,7 +10,7 @@ public static unsafe class SpanExtensions
 {
     public static string AsString(sbyte* pStr)
     {
-        var span = MemoryMarshal.CreateReadOnlySpanFromNullTerminated((byte*)(pStr));
+        ReadOnlySpan<byte> span = MemoryMarshal.CreateReadOnlySpanFromNullTerminated((byte*)(pStr));
         return span.AsString();
     }
 

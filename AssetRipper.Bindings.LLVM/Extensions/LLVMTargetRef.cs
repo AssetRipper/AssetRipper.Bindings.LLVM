@@ -65,7 +65,7 @@ public unsafe partial struct LLVMTargetRef(IntPtr handle) : IEquatable<LLVMTarge
     {
         get
         {
-            var target = First;
+            LLVMTargetRef target = First;
 
             while (target != null)
             {

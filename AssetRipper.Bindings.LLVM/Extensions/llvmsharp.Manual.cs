@@ -20,7 +20,7 @@ public static unsafe partial class llvmsharp
         LLVMMetadataRef* buffer = null;
         int size = 0;
         DICompositeType_getElements(type, (LLVMOpaqueMetadata***)&buffer, &size);
-        var result = new ReadOnlySpan<LLVMMetadataRef>(buffer, size).ToArray();
+        LLVMMetadataRef[] result = new ReadOnlySpan<LLVMMetadataRef>(buffer, size).ToArray();
         Free(buffer);
         return result;
     }
@@ -96,7 +96,7 @@ public static unsafe partial class llvmsharp
         LLVMMetadataRef* buffer = null;
         int size = 0;
         DISubprogram_getTemplateParams(type, (LLVMOpaqueMetadata***)&buffer, &size);
-        var result = new ReadOnlySpan<LLVMMetadataRef>(buffer, size).ToArray();
+        LLVMMetadataRef[] result = new ReadOnlySpan<LLVMMetadataRef>(buffer, size).ToArray();
         Free(buffer);
         return result;
     }
@@ -106,7 +106,7 @@ public static unsafe partial class llvmsharp
         LLVMMetadataRef* buffer = null;
         int size = 0;
         DISubroutineType_getTypeArray(type, (LLVMOpaqueMetadata***)&buffer, &size);
-        var result = new ReadOnlySpan<LLVMMetadataRef>(buffer, size).ToArray();
+        LLVMMetadataRef[] result = new ReadOnlySpan<LLVMMetadataRef>(buffer, size).ToArray();
         Free(buffer);
         return result;
     }
@@ -138,7 +138,7 @@ public static unsafe partial class llvmsharp
         LLVMOpaqueType** buffer;
         int size;
         Module_GetIdentifiedStructTypes(module, &buffer, &size);
-        var result = new ReadOnlySpan<LLVMTypeRef>(buffer, size).ToArray();
+        LLVMTypeRef[] result = new ReadOnlySpan<LLVMTypeRef>(buffer, size).ToArray();
         Free(buffer);
         return result;
     }
