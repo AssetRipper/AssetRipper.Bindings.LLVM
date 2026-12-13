@@ -14,7 +14,7 @@ public unsafe partial struct LLVMTargetRef(IntPtr handle) : IEquatable<LLVMTarge
     {
         get
         {
-            var pDefaultTriple = LLVM.GetDefaultTargetTriple();
+            sbyte* pDefaultTriple = LLVM.GetDefaultTargetTriple();
 
             if (pDefaultTriple == null)
             {
@@ -32,7 +32,7 @@ public unsafe partial struct LLVMTargetRef(IntPtr handle) : IEquatable<LLVMTarge
         fixed (LLVMTargetRef* pOutTarget = &outTarget)
         {
             sbyte* pError = null;
-            var result = LLVM.GetTargetFromTriple(marshaledTriple, (LLVMTarget**)pOutTarget, &pError);
+            int result = LLVM.GetTargetFromTriple(marshaledTriple, (LLVMTarget**)pOutTarget, &pError);
 
             if (pError == null)
             {
@@ -84,7 +84,7 @@ public unsafe partial struct LLVMTargetRef(IntPtr handle) : IEquatable<LLVMTarge
                 return string.Empty;
             }
 
-            var pName = LLVM.GetTargetName(this);
+            sbyte* pName = LLVM.GetTargetName(this);
 
             if (pName == null)
             {

@@ -84,14 +84,14 @@ public unsafe partial struct LLVMBasicBlockRef(IntPtr handle) : IEquatable<LLVMB
 
     public readonly string PrintToString()
     {
-        var pStr = LLVM.PrintValueToString(this);
+        sbyte* pStr = LLVM.PrintValueToString(this);
 
         if (pStr == null)
         {
             return string.Empty;
         }
 
-        var result = SpanExtensions.AsString(pStr);
+        string result = SpanExtensions.AsString(pStr);
         LLVM.DisposeMessage(pStr);
         return result;
     }

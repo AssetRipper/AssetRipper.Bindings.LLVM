@@ -18,7 +18,7 @@ public unsafe partial struct LLVMNamedMDNodeRef(IntPtr handle) : IEquatable<LLVM
             }
 
             nuint nameLength = 0;
-            var namePtr = LLVM.GetNamedMetadataName(this, &nameLength);
+            sbyte* namePtr = LLVM.GetNamedMetadataName(this, &nameLength);
             if (namePtr == null)
             {
                 return string.Empty;

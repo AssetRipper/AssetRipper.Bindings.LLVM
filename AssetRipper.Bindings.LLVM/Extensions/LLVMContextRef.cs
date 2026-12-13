@@ -195,7 +195,7 @@ public unsafe partial struct LLVMContextRef(IntPtr handle) : IDisposable, IEquat
 
     public readonly void SetDiagnosticHandler(LLVMDiagnosticHandler Handler, void* DiagnosticContext)
     {
-        var pHandler = (delegate* unmanaged[Cdecl] < LLVMOpaqueDiagnosticInfo *, void *, void > )Marshal.GetFunctionPointerForDelegate(Handler);
+        var pHandler = (delegate* unmanaged[Cdecl]<LLVMOpaqueDiagnosticInfo*, void*, void>)Marshal.GetFunctionPointerForDelegate(Handler);
         SetDiagnosticHandler(pHandler, DiagnosticContext);
     }
 
@@ -206,7 +206,7 @@ public unsafe partial struct LLVMContextRef(IntPtr handle) : IDisposable, IEquat
 
     public readonly void SetYieldCallback(LLVMYieldCallback Callback, void* OpaqueHandle)
     {
-        var pCallback = (delegate* unmanaged[Cdecl] < LLVMOpaqueContext *, void *, void>)Marshal.GetFunctionPointerForDelegate(Callback);
+        var pCallback = (delegate* unmanaged[Cdecl]<LLVMOpaqueContext*, void*, void>)Marshal.GetFunctionPointerForDelegate(Callback);
         SetYieldCallback(pCallback, OpaqueHandle);
     }
 
@@ -222,7 +222,7 @@ public unsafe partial struct LLVMContextRef(IntPtr handle) : IDisposable, IEquat
         fixed (LLVMModuleRef* pOutM = &OutM)
         {
             sbyte* pMessage = null;
-            var result = LLVM.GetBitcodeModuleInContext(this, MemBuf, (LLVMOpaqueModule**)pOutM, &pMessage);
+            int result = LLVM.GetBitcodeModuleInContext(this, MemBuf, (LLVMOpaqueModule**)pOutM, &pMessage);
 
             if (pMessage == null)
             {
@@ -242,7 +242,7 @@ public unsafe partial struct LLVMContextRef(IntPtr handle) : IDisposable, IEquat
         fixed (LLVMModuleRef* pOutModule = &OutModule)
         {
             sbyte* pMessage = null;
-            var result = LLVM.ParseBitcodeInContext(this, MemBuf, (LLVMOpaqueModule**)pOutModule, &pMessage);
+            int result = LLVM.ParseBitcodeInContext(this, MemBuf, (LLVMOpaqueModule**)pOutModule, &pMessage);
 
             if (pMessage == null)
             {
@@ -262,7 +262,7 @@ public unsafe partial struct LLVMContextRef(IntPtr handle) : IDisposable, IEquat
         fixed (LLVMModuleRef* pOutM = &OutM)
         {
             sbyte* pMessage = null;
-            var result = LLVM.ParseIRInContext(this, MemBuf, (LLVMOpaqueModule**)pOutM, &pMessage);
+            int result = LLVM.ParseIRInContext(this, MemBuf, (LLVMOpaqueModule**)pOutM, &pMessage);
 
             if (pMessage == null)
             {

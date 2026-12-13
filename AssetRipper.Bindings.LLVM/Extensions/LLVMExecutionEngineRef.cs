@@ -60,7 +60,7 @@ public unsafe partial struct LLVMExecutionEngineRef(IntPtr handle) : IDisposable
         return LLVM.GetFunctionAddress(this, marshaledName);
     }
 
-    public readonly ulong GetGlobalValueAddress(string Name) => GetGlobalValueAddress(Name.AsSpan()); 
+    public readonly ulong GetGlobalValueAddress(string Name) => GetGlobalValueAddress(Name.AsSpan());
 
     public readonly ulong GetGlobalValueAddress(ReadOnlySpan<char> Name)
     {
@@ -74,7 +74,7 @@ public unsafe partial struct LLVMExecutionEngineRef(IntPtr handle) : IDisposable
 
     public readonly TDelegate GetPointerToGlobal<TDelegate>(LLVMValueRef Global)
     {
-        var pGlobal = GetPointerToGlobal(Global);
+        nint pGlobal = GetPointerToGlobal(Global);
         return Marshal.GetDelegateForFunctionPointer<TDelegate>(pGlobal);
     }
 
@@ -105,10 +105,10 @@ public unsafe partial struct LLVMExecutionEngineRef(IntPtr handle) : IDisposable
         using var marshaledArgV = new MarshaledStringArray(ArgV);
         using var marshaledEnvP = new MarshaledStringArray(EnvP);
 
-        var pArgV = stackalloc sbyte*[marshaledArgV.Count];
+        sbyte** pArgV = stackalloc sbyte*[marshaledArgV.Count];
         marshaledArgV.Fill(pArgV);
 
-        var pEnvP = stackalloc sbyte*[marshaledEnvP.Count];
+        sbyte** pEnvP = stackalloc sbyte*[marshaledEnvP.Count];
         marshaledEnvP.Fill(pEnvP);
 
         return LLVM.RunFunctionAsMain(this, F, ArgC, pArgV, pEnvP);
@@ -138,7 +138,7 @@ public unsafe partial struct LLVMExecutionEngineRef(IntPtr handle) : IDisposable
         fixed (LLVMModuleRef* pOutMod = &OutMod)
         {
             sbyte* pError = null;
-            var result = LLVM.RemoveModule(this, M, (LLVMOpaqueModule**)pOutMod, &pError);
+            int result = LLVM.RemoveModule(this, M, (LLVMOpaqueModule**)pOutMod, &pError);
 
             if (pError == null)
             {

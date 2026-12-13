@@ -20,7 +20,7 @@ public unsafe struct MarshaledString : IDisposable
         }
         else
         {
-            var maxValueLength = Encoding.UTF8.GetMaxByteCount(input.Length);
+            int maxValueLength = Encoding.UTF8.GetMaxByteCount(input.Length);
             pValue = (sbyte*)NativeMemory.Alloc((uint)maxValueLength + 1);
             valueLength = Encoding.UTF8.GetBytes(input, new Span<byte>(pValue, maxValueLength));
             pValue[valueLength] = 0;
@@ -35,7 +35,7 @@ public unsafe struct MarshaledString : IDisposable
         int valueLength;
         sbyte* pValue;
 
-        var maxValueLength = Encoding.UTF8.GetMaxByteCount(input.Length);
+        int maxValueLength = Encoding.UTF8.GetMaxByteCount(input.Length);
         pValue = (sbyte*)NativeMemory.Alloc((uint)maxValueLength + 1);
         valueLength = Encoding.UTF8.GetBytes(input, new Span<byte>(pValue, maxValueLength));
         pValue[valueLength] = 0;

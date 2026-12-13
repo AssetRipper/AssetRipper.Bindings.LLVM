@@ -18,7 +18,7 @@ public unsafe ref struct MarshaledStringArray
         {
             _values = new MarshaledString[inputs.Length];
 
-            for (var i = 0; i < inputs.Length; i++)
+            for (int i = 0; i < inputs.Length; i++)
             {
                 _values[i] = new MarshaledString(inputs[i]);
             }
@@ -33,7 +33,7 @@ public unsafe ref struct MarshaledStringArray
     {
         if (_values != null)
         {
-            for (var i = 0; i < _values.Length; i++)
+            for (int i = 0; i < _values.Length; i++)
             {
                 _values[i].Dispose();
             }
@@ -46,7 +46,7 @@ public unsafe ref struct MarshaledStringArray
     {
         if (_values != null)
         {
-            for (var i = 0; i < _values.Length; i++)
+            for (int i = 0; i < _values.Length; i++)
             {
                 pDestination[i] = Values[i];
             }

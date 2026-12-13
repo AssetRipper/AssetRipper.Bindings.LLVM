@@ -132,7 +132,7 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
                 return string.Empty;
             }
 
-            var pName = LLVM.GetGC(this);
+            sbyte* pName = LLVM.GetGC(this);
 
             if (pName == null)
             {
@@ -508,7 +508,7 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
                 return string.Empty;
             }
 
-            var pStr = LLVM.GetValueName(this);
+            sbyte* pStr = LLVM.GetValueName(this);
 
             if (pStr == null)
             {
@@ -581,7 +581,7 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
                 return string.Empty;
             }
 
-            var pSection = LLVM.GetSection(this);
+            sbyte* pSection = LLVM.GetSection(this);
 
             if (pSection == null)
             {
@@ -934,7 +934,7 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
     {
         fixed (UIntPtr* pLength = &Length)
         {
-            var pStr = LLVM.GetAsString(this, pLength);
+            sbyte* pStr = LLVM.GetAsString(this, pLength);
 
             if (pStr == null)
             {
@@ -1086,7 +1086,7 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
     public readonly double GetConstRealDouble(out bool losesInfo)
     {
         int losesInfoOut;
-        var result = LLVM.ConstRealGetDouble(this, &losesInfoOut);
+        double result = LLVM.ConstRealGetDouble(this, &losesInfoOut);
 
         losesInfo = losesInfoOut != 0;
         return result;
@@ -1107,7 +1107,7 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
     {
         fixed (uint* pLen = &Len)
         {
-            var pMDStr = LLVM.GetMDString(this, pLen);
+            sbyte* pMDStr = LLVM.GetMDString(this, pLen);
 
             if (pMDStr == null)
             {
@@ -1149,14 +1149,14 @@ public unsafe partial struct LLVMValueRef(IntPtr handle) : IEquatable<LLVMValueR
 
     public readonly string PrintToString()
     {
-        var pStr = LLVM.PrintValueToString(this);
+        sbyte* pStr = LLVM.PrintValueToString(this);
 
         if (pStr == null)
         {
             return string.Empty;
         }
 
-        var result = SpanExtensions.AsString(pStr);
+        string result = SpanExtensions.AsString(pStr);
         LLVM.DisposeMessage(pStr);
         return result;
     }

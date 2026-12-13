@@ -22,7 +22,7 @@ public unsafe partial struct LLVMDIBuilderRef(IntPtr handle) : IEquatable<LLVMDI
     public readonly LLVMMetadataRef CreateCompileUnit(LLVMDWARFSourceLanguage SourceLanguage, LLVMMetadataRef FileMetadata, ReadOnlySpan<char> Producer, int IsOptimized, ReadOnlySpan<char> Flags, uint RuntimeVersion,
         ReadOnlySpan<char> SplitName, LLVMDWARFEmissionKind DwarfEmissionKind, uint DWOld, int SplitDebugInlining, int DebugInfoForProfiling, ReadOnlySpan<char> SysRoot, ReadOnlySpan<char> SDK)
     {
-        using var marshaledProducer= new MarshaledString(Producer);
+        using var marshaledProducer = new MarshaledString(Producer);
         using var marshaledFlags = new MarshaledString(Flags);
         using var marshaledSplitNameFlags = new MarshaledString(SplitName);
         using var marshaledSysRoot = new MarshaledString(SysRoot);
@@ -49,8 +49,8 @@ public unsafe partial struct LLVMDIBuilderRef(IntPtr handle) : IEquatable<LLVMDI
     {
         using var marshaledName = new MarshaledString(Name);
         using var marshaledLinkageName = new MarshaledString(LinkageName);
-        var methodNameLength = (uint)marshaledName.Length;
-        var linkageNameLength = (uint)marshaledLinkageName.Length;
+        uint methodNameLength = (uint)marshaledName.Length;
+        uint linkageNameLength = (uint)marshaledLinkageName.Length;
 
         return LLVM.DIBuilderCreateFunction(this, Scope, marshaledName, (UIntPtr)(methodNameLength), marshaledLinkageName, (UIntPtr)(linkageNameLength), File,
             LineNo, Type, IsLocalToUnit, IsDefinition, ScopeLine, Flags, IsOptimized);
@@ -62,8 +62,8 @@ public unsafe partial struct LLVMDIBuilderRef(IntPtr handle) : IEquatable<LLVMDI
     {
         using var marshaledName = new MarshaledString(Name);
         using var marshaledValue = new MarshaledString(Value);
-        var nameLength = (uint)marshaledName.Length;
-        var valueLength = (uint)marshaledValue.Length;
+        uint nameLength = (uint)marshaledName.Length;
+        uint valueLength = (uint)marshaledValue.Length;
 
         return LLVM.DIBuilderCreateMacro(this, ParentMacroFile, Line, RecordType, marshaledName, (UIntPtr)nameLength, marshaledValue, (UIntPtr)valueLength);
     }
@@ -76,10 +76,10 @@ public unsafe partial struct LLVMDIBuilderRef(IntPtr handle) : IEquatable<LLVMDI
         using var marshaledConfigMacros = new MarshaledString(ConfigMacros);
         using var marshaledIncludePath = new MarshaledString(IncludePath);
         using var marshaledSysRoot = new MarshaledString(SysRoot);
-        var nameLength = (uint)marshaledName.Length;
-        var configMacrosLength = (uint)marshaledConfigMacros.Length;
-        var includePathLength = (uint)marshaledIncludePath.Length;
-        var sysRootLength = (uint)marshaledSysRoot.Length;
+        uint nameLength = (uint)marshaledName.Length;
+        uint configMacrosLength = (uint)marshaledConfigMacros.Length;
+        uint includePathLength = (uint)marshaledIncludePath.Length;
+        uint sysRootLength = (uint)marshaledSysRoot.Length;
 
         return LLVM.DIBuilderCreateModule(this, ParentScope, marshaledName, (UIntPtr)nameLength, marshaledConfigMacros, (UIntPtr)configMacrosLength, marshaledIncludePath, (UIntPtr)includePathLength, marshaledSysRoot, (UIntPtr)sysRootLength);
     }
@@ -101,7 +101,7 @@ public unsafe partial struct LLVMDIBuilderRef(IntPtr handle) : IEquatable<LLVMDI
     public readonly LLVMMetadataRef CreateTypedef(LLVMMetadataRef Type, ReadOnlySpan<char> Name, LLVMMetadataRef File, uint LineNo, LLVMMetadataRef Scope, uint AlignInBits)
     {
         using var marshaledName = new MarshaledString(Name);
-        var nameLength = (uint)marshaledName.Length;
+        uint nameLength = (uint)marshaledName.Length;
 
         return LLVM.DIBuilderCreateTypedef(this, Type, marshaledName, (UIntPtr)nameLength, File, LineNo, Scope, AlignInBits);
     }

@@ -23,7 +23,7 @@ public unsafe partial struct LLVMModuleRef(IntPtr handle) : IDisposable, IEquata
                 return string.Empty;
             }
 
-            var pDataLayoutStr = LLVM.GetDataLayout(this);
+            sbyte* pDataLayoutStr = LLVM.GetDataLayout(this);
 
             if (pDataLayoutStr == null)
             {
@@ -94,7 +94,7 @@ public unsafe partial struct LLVMModuleRef(IntPtr handle) : IDisposable, IEquata
                 return string.Empty;
             }
 
-            var pTriple = LLVM.GetTarget(this);
+            sbyte* pTriple = LLVM.GetTarget(this);
 
             if (pTriple == null)
             {
@@ -325,14 +325,14 @@ public unsafe partial struct LLVMModuleRef(IntPtr handle) : IDisposable, IEquata
 
     public readonly string PrintToString()
     {
-        var pStr = LLVM.PrintModuleToString(this);
+        sbyte* pStr = LLVM.PrintModuleToString(this);
 
         if (pStr == null)
         {
             return string.Empty;
         }
 
-        var result = SpanExtensions.AsString(pStr);
+        string result = SpanExtensions.AsString(pStr);
         LLVM.DisposeMessage(pStr);
         return result;
     }
@@ -352,7 +352,7 @@ public unsafe partial struct LLVMModuleRef(IntPtr handle) : IDisposable, IEquata
         fixed (LLVMExecutionEngineRef* pOutEE = &OutEE)
         {
             sbyte* pError = null;
-            var result = LLVM.CreateExecutionEngineForModule((LLVMOpaqueExecutionEngine**)pOutEE, this, &pError);
+            int result = LLVM.CreateExecutionEngineForModule((LLVMOpaqueExecutionEngine**)pOutEE, this, &pError);
 
             if (pError == null)
             {
@@ -372,7 +372,7 @@ public unsafe partial struct LLVMModuleRef(IntPtr handle) : IDisposable, IEquata
         fixed (LLVMExecutionEngineRef* pOutInterp = &OutInterp)
         {
             sbyte* pError = null;
-            var result = LLVM.CreateInterpreterForModule((LLVMOpaqueExecutionEngine**)pOutInterp, this, &pError);
+            int result = LLVM.CreateInterpreterForModule((LLVMOpaqueExecutionEngine**)pOutInterp, this, &pError);
 
             if (pError == null)
             {
@@ -399,7 +399,7 @@ public unsafe partial struct LLVMModuleRef(IntPtr handle) : IDisposable, IEquata
         fixed (LLVMMCJITCompilerOptions* pOptions = &Options)
         {
             sbyte* pError = null;
-            var result = LLVM.CreateMCJITCompilerForModule((LLVMOpaqueExecutionEngine**)pOutJIT, this, pOptions, (uint)sizeof(LLVMMCJITCompilerOptions), &pError);
+            int result = LLVM.CreateMCJITCompilerForModule((LLVMOpaqueExecutionEngine**)pOutJIT, this, pOptions, (uint)sizeof(LLVMMCJITCompilerOptions), &pError);
 
             if (pError == null)
             {
@@ -446,7 +446,7 @@ public unsafe partial struct LLVMModuleRef(IntPtr handle) : IDisposable, IEquata
     public readonly bool TryVerify(LLVMVerifierFailureAction Action, out string OutMessage)
     {
         sbyte* pMessage = null;
-        var result = LLVM.VerifyModule(this, Action, &pMessage);
+        int result = LLVM.VerifyModule(this, Action, &pMessage);
 
         if (pMessage == null)
         {

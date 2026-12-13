@@ -34,7 +34,7 @@ public unsafe partial struct LLVMAttributeRef(IntPtr handle) : IEquatable<LLVMAt
             }
 
             uint length = 0;
-            var kindPtr = LLVM.GetStringAttributeKind(this, &length);
+            sbyte* kindPtr = LLVM.GetStringAttributeKind(this, &length);
             if (kindPtr == null)
             {
                 return string.Empty;
@@ -56,7 +56,7 @@ public unsafe partial struct LLVMAttributeRef(IntPtr handle) : IEquatable<LLVMAt
             }
 
             uint length = 0;
-            var valuePtr = LLVM.GetStringAttributeValue(this, &length);
+            sbyte* valuePtr = LLVM.GetStringAttributeValue(this, &length);
             if (valuePtr == null)
             {
                 return string.Empty;

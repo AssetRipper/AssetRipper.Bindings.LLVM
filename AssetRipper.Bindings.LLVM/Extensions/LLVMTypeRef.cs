@@ -85,7 +85,7 @@ public unsafe partial struct LLVMTypeRef(IntPtr handle) : IEquatable<LLVMTypeRef
                 return string.Empty;
             }
 
-            var pStructName = LLVM.GetStructName(this);
+            sbyte* pStructName = LLVM.GetStructName(this);
 
             if (pStructName == null)
             {
@@ -240,14 +240,14 @@ public unsafe partial struct LLVMTypeRef(IntPtr handle) : IEquatable<LLVMTypeRef
 
     public readonly string PrintToString()
     {
-        var pStr = LLVM.PrintTypeToString(this);
+        sbyte* pStr = LLVM.PrintTypeToString(this);
 
         if (pStr == null)
         {
             return string.Empty;
         }
 
-        var result = SpanExtensions.AsString(pStr);
+        string result = SpanExtensions.AsString(pStr);
         LLVM.DisposeMessage(pStr);
         return result;
     }
